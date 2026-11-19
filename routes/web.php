@@ -1,34 +1,49 @@
+
 <?php
 
+use Illuminate\Foundation\Inspiring;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MatakuliahController;
 
-Route::get('/halo', function () {
-    return 'Halo, selamat datang di Laravel!';
-});
+// Route bawaan Laravel
+Artisan::command('inspire', function () {
+    $this->comment(Inspiring::quote());
+})->purpose('Display an inspiring quote');
 
-Route::get('/waktu', function () {
-    return 'Sekarang waktu belajar Laravel!';
-});
-Route::get('/profil/{nama}', function ($nama) {
-    return 'Halo, ' . $nama;
-});
-Route::get('/kelas/{kode}/{nim}', function ($kode, $nim) {
-    return 'Kelas: ' . $kode . '<br>NIM: ' . $nim;
-});
-Route::get('/artikel/{id}', function ($id) {
-return 'Artikel ID: ' . $id;
-})->whereNumber('id');
-Route::get('/tentang', function () {
-return view('tentang');
-});
-Route::get('/tentang', function () {
-return view('tentang');
-});
+// ==============================
+// ROUTE JURUSAN
+// ==============================
 
-Route::get('/tentang', function () {
-    return view('tentang');
-});a
+Route::get('/jurusan', [JurusanController::class, 'index'])
+    ->name('jurusan.index');
+
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
+    ->name('jurusan.create');
+
+Route::post('/jurusan', [JurusanController::class, 'store'])
+    ->name('jurusan.store');
+
+// ==============================
+// ROUTE MATA KULIAH
+// ==============================
+
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])
+    ->name('matakuliah.index');
+
+Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])
+    ->name('matakuliah.create');
+
+Route::post('/matakuliah', [MatakuliahController::class, 'store'])
+    ->name('matakuliah.store');
+
+Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
+    ->name('matakuliah.show');
+
+Route::get('/matakuliah/{id}/edit', [MatakuliahController::class, 'edit'])
+    ->name('matakuliah.edit');
+
+Route::put('/matakuliah/{id}', [MatakuliahController::class, 'update'])
+    ->name('matakuliah.update');
