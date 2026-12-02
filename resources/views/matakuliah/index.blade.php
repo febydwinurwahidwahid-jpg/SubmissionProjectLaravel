@@ -1,15 +1,16 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Data Mata Kuliah</title>
+    <title>Daftar Mata Kuliah</title>
 </head>
 <body>
+
     <h1>Data Mata Kuliah</h1>
+    <p>Daftar data mata kuliah yang tersimpan.</p>
 
     @if (session('success'))
-        <p style="color: green">
+        <p style="color: green;">
             {{ session('success') }}
         </p>
     @endif
@@ -20,10 +21,10 @@
 
     <br><br>
 
-    <table border="1" cellpadding="8" cellspacing="0">
+    <table border="1" cellpadding="10">
         <thead>
             <tr>
-                <th>Nomor</th>
+                <th>No</th>
                 <th>Kode Mata Kuliah</th>
                 <th>Nama Mata Kuliah</th>
                 <th>SKS</th>
@@ -46,18 +47,21 @@
                         |
 
                         <a href="{{ route('matakuliah.edit', $matakuliah->id) }}">
-                            Edit
+                            Ubah
                         </a>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">
-                        Belum ada data mata kuliah.
-                    </td>
+                    <td colspan="5">Belum ada data mata kuliah.</td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+    <p>
+        Jumlah data mata kuliah: {{ $matakuliahs->count() }}
+    </p>
+
 </body>
 </html>

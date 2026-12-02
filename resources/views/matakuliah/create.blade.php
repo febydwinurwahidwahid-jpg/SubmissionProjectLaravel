@@ -1,44 +1,46 @@
+
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-    <meta charset="UTF-8">
     <title>Tambah Mata Kuliah</title>
 </head>
 <body>
-    <h1>Form Tambah Mata Kuliah</h1>
+
+    <h1>Tambah Mata Kuliah</h1>
+
+    @if ($errors->any())
+        <ul style="color: red;">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
 
     <form action="{{ route('matakuliah.store') }}" method="POST">
         @csrf
 
-        <label>Kode Mata Kuliah</label><br>
-        <input type="text" name="kode_matakuliah"
-               value="{{ old('kode_matakuliah') }}">
-        @error('kode_matakuliah')
-            <p style="color:red">{{ $message }}</p>
-        @enderror
+        <p>
+            <label>Kode Mata Kuliah</label><br>
+            <input type="text" name="kode_matakuliah"
+                   value="{{ old('kode_matakuliah') }}">
+        </p>
 
-        <br><br>
+        <p>
+            <label>Nama Mata Kuliah</label><br>
+            <input type="text" name="nama_matakuliah"
+                   value="{{ old('nama_matakuliah') }}">
+        </p>
 
-        <label>Nama Mata Kuliah</label><br>
-        <input type="text" name="nama_matakuliah"
-               value="{{ old('nama_matakuliah') }}">
-        @error('nama_matakuliah')
-            <p style="color:red">{{ $message }}</p>
-        @enderror
-
-        <br><br>
-
-        <label>Jumlah SKS</label><br>
-        <input type="number" name="sks"
-               value="{{ old('sks') }}" min="1" max="6">
-        @error('sks')
-            <p style="color:red">{{ $message }}</p>
-        @enderror
-
-        <br><br>
+        <p>
+            <label>SKS</label><br>
+            <input type="number" name="sks"
+                   value="{{ old('sks') }}" min="1" max="6">
+        </p>
 
         <button type="submit">Simpan</button>
-        <a href="{{ route('matakuliah.index') }}">Kembali</a>
+        <a href="{{ route('matakuliah.index') }}">Batal</a>
+
     </form>
+
 </body>
 </html>

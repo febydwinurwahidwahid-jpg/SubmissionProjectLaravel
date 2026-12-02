@@ -3,10 +3,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Matakuliah;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class MatakuliahController extends Controller
 {
-    // Menampilkan daftar mata kuliah
+    // Daftar mata kuliah
     public function index()
     {
         $matakuliahs = Matakuliah::all();
@@ -14,28 +15,45 @@ class MatakuliahController extends Controller
         return view('matakuliah.index', compact('matakuliahs'));
     }
 
-    // Menampilkan form tambah
+    // Form tambah
     public function create()
     {
         return view('matakuliah.create');
     }
 
-    // Menyimpan data baru
+    // Simpan mata kuliah
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'kode_matakuliah' => 'required|string|max:20|unique:matakuliahs,kode_matakuliah',
-            'nama_matakuliah' => 'required|string|max:100',
-            'sks' => 'required|integer|min:1|max:6',
+            'kode_matakuliah' => [
+                'required',
+                'string',
+                'max:20',
+                'unique:matakuliahs,kode_matakuliah'
+            ],
+
+            'nama_matakuliah' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+
+            'sks' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:6'
+            ],
         ]);
 
         Matakuliah::create($validated);
 
-        return redirect()->route('matakuliah.index')
+        return redirect()
+            ->route('matakuliah.index')
             ->with('success', 'Data mata kuliah berhasil ditambahkan.');
     }
 
-    // Menampilkan detail
+    // Detail mata kuliah
     public function show($id)
     {
         $matakuliah = Matakuliah::findOrFail($id);
@@ -43,7 +61,7 @@ class MatakuliahController extends Controller
         return view('matakuliah.show', compact('matakuliah'));
     }
 
-    // Menampilkan form edit
+    // Form edit
     public function edit($id)
     {
         $matakuliah = Matakuliah::findOrFail($id);
@@ -51,20 +69,38 @@ class MatakuliahController extends Controller
         return view('matakuliah.edit', compact('matakuliah'));
     }
 
-    // Memperbarui data
+    // Update mata kuliah
     public function update(Request $request, $id)
     {
         $matakuliah = Matakuliah::findOrFail($id);
 
         $validated = $request->validate([
-            'kode_matakuliah' => 'required|string|max:20|unique:matakuliahs,kode_matakuliah,' . $id,
-            'nama_matakuliah' => 'required|string|max:100',
-            'sks' => 'required|integer|min:1|max:6',
+            'kode_matakuliah' => [
+                'required',
+                'string',
+                'max:20',
+                Rule::unique('matakuliahs', 'kode_matakuliah')
+                    ->ignore($matakuliah->id)
+            ],
+
+            'nama_matakuliah' => [
+                'required',
+                'string',
+                'max:255'
+            ],
+
+            'sks' => [
+                'required',
+                'integer',
+                'min:1',
+                'max:6'
+            ],
         ]);
 
         $matakuliah->update($validated);
 
-        return redirect()->route('matakuliah.index')
-            ->with('success', 'Data mata kuliah berhasil diperbarui.');
+        return redirect()
+            ->route('matakuliah.index')
+            ->with('success', 'Data mata kuliah berhasil diubah.');
     }
 }

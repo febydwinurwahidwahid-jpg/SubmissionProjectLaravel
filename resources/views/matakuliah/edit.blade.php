@@ -1,51 +1,50 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>Edit Mata Kuliah</title>
+    <title>Ubah Mata Kuliah</title>
 </head>
 <body>
-    <h1>Form Edit Mata Kuliah</h1>
 
-    <form action="{{ route('matakuliah.update', $matakuliah->id) }}" method="POST">
+    <h1>Ubah Mata Kuliah</h1>
+
+    @if ($errors->any())
+        <ul style="color: red;">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <form action="{{ route('matakuliah.update', $matakuliah->id) }}"
+          method="POST">
+
         @csrf
         @method('PUT')
 
-        <label>Kode Mata Kuliah</label><br>
-        <input type="text" name="kode_matakuliah"
-               value="{{ old('kode_matakuliah', $matakuliah->kode_matakuliah) }}">
+        <p>
+            <label>Kode Mata Kuliah</label><br>
+            <input type="text" name="kode_matakuliah"
+                   value="{{ old('kode_matakuliah', $matakuliah->kode_matakuliah) }}">
+        </p>
 
-        @error('kode_matakuliah')
-            <p style="color:red">{{ $message }}</p>
-        @enderror
+        <p>
+            <label>Nama Mata Kuliah</label><br>
+            <input type="text" name="nama_matakuliah"
+                   value="{{ old('nama_matakuliah', $matakuliah->nama_matakuliah) }}">
+        </p>
 
-        <br><br>
+        <p>
+            <label>SKS</label><br>
+            <input type="number" name="sks"
+                   value="{{ old('sks', $matakuliah->sks) }}"
+                   min="1" max="6">
+        </p>
 
-        <label>Nama Mata Kuliah</label><br>
-        <input type="text" name="nama_matakuliah"
-               value="{{ old('nama_matakuliah', $matakuliah->nama_matakuliah) }}">
+        <button type="submit">Simpan Perubahan</button>
+        <a href="{{ route('matakuliah.index') }}">Batal</a>
 
-        @error('nama_matakuliah')
-            <p style="color:red">{{ $message }}</p>
-        @enderror
-
-        <br><br>
-
-        <label>Jumlah SKS</label><br>
-        <input type="number" name="sks"
-               value="{{ old('sks', $matakuliah->sks) }}"
-               min="1" max="6">
-
-        @error('sks')
-            <p style="color:red">{{ $message }}</p>
-        @enderror
-
-        <br><br>
-
-        <button type="submit">Update</button>
-
-        <a href="{{ route('matakuliah.index') }}">Kembali</a>
     </form>
+
 </body>
 </html>

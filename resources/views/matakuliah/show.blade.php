@@ -1,11 +1,11 @@
 
 <!DOCTYPE html>
-<html lang="id">
+<html>
 <head>
-    <meta charset="UTF-8">
     <title>Detail Mata Kuliah</title>
 </head>
 <body>
+
     <h1>Detail Mata Kuliah</h1>
 
     <p>
@@ -19,25 +19,11 @@
     </p>
 
     <p>
-        <strong>Jumlah SKS:</strong>
+        <strong>SKS:</strong>
         {{ $matakuliah->sks }}
     </p>
 
-    <p>
-        <strong>Created At:</strong>
-        {{ $matakuliah->created_at }}
-    </p>
-
-    <p>
-        <strong>Updated At:</strong>
-        {{ $matakuliah->updated_at }}
-    </p>
-
-    <br>
-
-    <a href="{{ route('matakuliah.index') }}">
-        Kembali ke Daftar
-    </a>
+    <a href="{{ route('matakuliah.index') }}">Kembali</a>
 
 </body>
 </html>
